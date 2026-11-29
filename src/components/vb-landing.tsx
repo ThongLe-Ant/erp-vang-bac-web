@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react"
 
+import { trackVbPhoneReveal } from "./vb-analytics"
 import {
   BOOK_DEMO_HREF,
   BookDemoBand,
@@ -1270,7 +1271,10 @@ export function VbLandingPage() {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setShowPhone(true)}
+                          onClick={() => {
+                            setShowPhone(true)
+                            trackVbPhoneReveal()
+                          }}
                           className="sysdark:border-[#343A44] text-vb-fg sysdark:hover:border-[#C99A2E] sysdark:hover:text-[#E3C77A] flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#C9D0DC] px-4 py-2.5 text-sm font-semibold transition-[border-color,color,transform] duration-150 hover:border-[#8A6516] hover:text-[#8A6516] active:scale-[0.98]"
                         >
                           <Phone className="h-4 w-4" />
